@@ -6,6 +6,15 @@
 [![Powered by Bun](https://img.shields.io/badge/Powered%20by-Bun-000000?style=flat&logo=bun)](https://bun.sh/)
 [![Visualized with D3](https://img.shields.io/badge/Visualized%20with-D3.js-F9A03C?style=flat&logo=d3.js)](https://d3js.org/)
 
+## ✨ New: Horizontal Scroll Experience
+
+Visit `/horizontal` for a **cinematic horizontal scroll storytelling** experience:
+
+- **Drag-to-scroll** - Click and drag anywhere to navigate
+- **Keyboard navigation** - Use arrow keys, Home/End to jump between sections
+- **Progress indicators** - Subtle dots show your position in the story
+- **Minimal design** - Light theme with viewport-scaled typography
+
 ## 🚀 Quick Start (5 Minutes)
 
 ```bash
@@ -34,7 +43,8 @@ An **interactive data journalism piece** exploring Instagram's cultural evolutio
 
 | Feature | Description |
 |---------|-------------|
-| 📖 Story Mode | Scroll-triggered narrative with 6 chapters |
+| 📖 Story Mode | Vertical scroll-triggered narrative with 6 chapters |
+| ↔️ Horizontal Mode | Cinematic horizontal scroll with drag and keyboard nav |
 | 🔍 Explorer | Filter & search 30+ mentions by multiple criteria |
 | 📈 Visualizations | Timeline, stacked area, force bubbles, sentiment river |
 | 📱 Responsive | Works beautifully on all screen sizes |
@@ -48,15 +58,18 @@ src/
 │   └── mentions.json          # Curated Instagram mentions dataset
 ├── lib/
 │   ├── components/
+│   │   ├── content/          # Title, Quote, Prose (minimal typography)
+│   │   ├── layout/           # HorizontalScroller, Section, ProgressDots
+│   │   ├── scrolly/          # Scroller, Step (vertical scrollytelling)
 │   │   ├── ui/               # LyricQuote, Tooltip
-│   │   ├── scrolly/          # Scroller, Step
 │   │   └── viz/              # Timeline, StackedArea, ForceBubbles, etc.
 │   ├── stores/
 │   │   └── data.ts           # Svelte stores for filtering
 │   └── types.ts              # TypeScript definitions
 └── routes/
     ├── +layout.svelte        # App shell with navigation
-    ├── +page.svelte          # Main scrollytelling story
+    ├── +page.svelte          # Main vertical scrollytelling story
+    ├── horizontal/           # Horizontal scroll experience
     ├── explore/              # Interactive data explorer
     └── methodology/          # About & methodology
 ```
@@ -67,7 +80,7 @@ src/
 - **Runtime:** Bun
 - **Visualization:** D3.js v7
 - **Language:** TypeScript
-- **Styling:** CSS Variables + Instagram gradient theme
+- **Styling:** CSS Variables + minimal light theme (viewport-scaled typography)
 
 ## 📖 Documentation
 
