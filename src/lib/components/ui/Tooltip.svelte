@@ -61,43 +61,43 @@
 <style>
 	.tooltip {
 		position: absolute;
-		background: var(--bg-tertiary);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: 8px;
+		background: var(--white);
+		border: none;
+		border-radius: 4px;
 		padding: var(--space-sm) var(--space-md);
 		font-size: 0.875rem;
+		font-family: var(--font-sans);
 		pointer-events: none;
 		z-index: 100;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-		max-width: 300px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		max-width: 280px;
 		transform: translate(-50%, -120%);
-		backdrop-filter: blur(10px);
 	}
 
 	.tooltip-title {
 		font-weight: 600;
-		color: var(--text-primary);
+		color: var(--black);
 		margin-bottom: 2px;
 	}
 
 	.tooltip-subtitle {
-		color: var(--text-secondary);
+		color: var(--gray-600);
 		font-size: 0.8125rem;
 		margin-bottom: var(--space-xs);
 	}
 
 	.tooltip-meta {
-		color: var(--text-muted);
+		color: var(--gray-500);
 		font-size: 0.75rem;
 		margin-bottom: var(--space-xs);
 	}
 
 	.tooltip-lyric {
 		font-style: italic;
-		color: var(--text-secondary);
+		color: var(--gray-600);
 		margin-top: var(--space-xs);
 		padding-top: var(--space-xs);
-		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		border-top: 1px solid var(--gray-200);
 		font-size: 0.8125rem;
 		line-height: 1.4;
 	}
@@ -105,31 +105,31 @@
 	.tooltip-badge {
 		display: inline-block;
 		padding: 2px 8px;
-		background: var(--bg-secondary);
+		background: var(--gray-100);
 		border-radius: 12px;
 		font-size: 0.75rem;
 		margin-top: var(--space-xs);
-		color: var(--text-secondary);
+		color: var(--gray-600);
 	}
 
 	.tooltip-badge.sentiment-positive {
-		background: rgba(74, 222, 128, 0.2);
-		color: var(--sentiment-positive);
+		background: rgba(6, 214, 160, 0.15);
+		color: #059669;
 	}
 
 	.tooltip-badge.sentiment-negative {
-		background: rgba(248, 113, 113, 0.2);
-		color: var(--sentiment-negative);
+		background: rgba(239, 71, 111, 0.15);
+		color: #dc2626;
 	}
 
 	.tooltip-badge.sentiment-neutral {
-		background: rgba(160, 160, 160, 0.2);
-		color: var(--sentiment-neutral);
+		background: var(--gray-100);
+		color: var(--gray-600);
 	}
 
 	.tooltip-stat {
 		font-weight: 600;
-		color: var(--ig-pink);
+		color: var(--accent);
 		margin-top: var(--space-xs);
 	}
 
@@ -141,11 +141,11 @@
 	}
 
 	.tooltip-label {
-		color: var(--text-muted);
+		color: var(--gray-500);
 	}
 
 	.tooltip-value {
-		color: var(--text-primary);
+		color: var(--black);
 		font-weight: 500;
 	}
 </style>

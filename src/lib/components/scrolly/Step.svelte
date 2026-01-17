@@ -23,11 +23,12 @@
 	}
 
 	.step-content {
-		background: rgba(10, 10, 10, 0.9);
+		background: rgba(255, 255, 255, 0.95);
 		backdrop-filter: blur(10px);
-		border: 1px solid var(--bg-tertiary);
+		border: 1px solid var(--gray-200);
 		border-radius: 12px;
 		padding: var(--space-lg);
 		max-width: 400px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 	}
 </style>
