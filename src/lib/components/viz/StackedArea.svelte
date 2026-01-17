@@ -5,30 +5,34 @@
 
 	type Props = {
 		data: InstagramMention[];
+		minimal?: boolean;
 	};
 
-	let { data }: Props = $props();
+	let { data, minimal = false }: Props = $props();
 
 	let svg: SVGSVGElement;
+	let containerEl: HTMLDivElement;
 
-	const margin = { top: 20, right: 100, bottom: 40, left: 40 };
-	const width = 800;
-	const height = 400;
+	const margin = { top: 40, right: 120, bottom: 60, left: 60 };
 
+	// Minimal muted colors
 	const genreColors: Record<Genre, string> = {
-		'hip-hop': '#E1306C',
-		'pop': '#833AB4',
-		'r&b': '#F77737',
-		'rock': '#5851DB',
-		'country': '#FCAF45',
-		'electronic': '#833AB4',
-		'other': '#666666'
+		'hip-hop': '#FF006E',
+		'pop': '#8338EC',
+		'r&b': '#FB5607',
+		'rock': '#3A86FF',
+		'country': '#FFBE0B',
+		'electronic': '#06D6A0',
+		'other': '#ADB5BD'
 	};
 
 	const genres: Genre[] = ['hip-hop', 'pop', 'r&b', 'rock', 'country', 'electronic', 'other'];
 
 	onMount(() => {
 		drawChart();
+		const resizeObserver = new ResizeObserver(() => drawChart());
+		resizeObserver.observe(containerEl);
+		return () => resizeObserver.disconnect();
 	});
 
 	$effect(() => {
@@ -38,10 +42,17 @@
 	});
 
 	function drawChart() {
-		if (!svg || !data.length) return;
+		if (!svg || !containerEl || !data.length) return;
 
 		const container = d3.select(svg);
 		container.selectAll('*').remove();
+
+		const rect = containerEl.getBoundingClientRect();
+		const width = rect.width || 800;
+		const height = rect.height || 400;
+
+		svg.setAttribute('width', String(width));
+		svg.setAttribute('height', String(height));
 
 		const innerWidth = width - margin.left - margin.right;
 		const innerHeight = height - margin.top - margin.bottom;
@@ -107,47 +118,65 @@
 			.y1((d) => yScale(d[1]))
 			.curve(d3.curveMonotoneX);
 
-		// Draw areas
-		g.selectAll('path')
+		// Draw areas - minimal style
+		g.selectAll('path.area')
 			.data(series)
 			.join('path')
+			.attr('class', 'area')
 			.attr('d', area)
 			.attr('fill', (d) => genreColors[d.key as Genre])
-			.attr('opacity', 0.8)
-			.attr('stroke', '#0a0a0a')
-			.attr('stroke-width', 1);
+			.attr('opacity', minimal ? 0.7 : 0.8)
+			.attr('stroke', 'var(--white)')
+			.attr('stroke-width', minimal ? 1 : 0.5);
 
-		// Axes
-		const xAxis = d3.axisBottom(xScale).tickFormat(d3.format('d'));
-		const yAxis = d3.axisLeft(yScale);
+		// Minimal axes
+		const xAxis = d3.axisBottom(xScale).tickFormat(d3.format('d')).tickSize(0).tickPadding(12);
+		const yAxis = d3.axisLeft(yScale).ticks(5).tickSize(0).tickPadding(12);
 
 		g.append('g')
 			.attr('transform', `translate(0,${innerHeight})`)
 			.call(xAxis)
+			.call(g => g.select('.domain').remove())
 			.selectAll('text')
-			.style('fill', '#a0a0a0');
+			.style('fill', 'var(--gray-500)')
+			.style('font-size', '14px')
+			.style('font-family', 'var(--font-sans)');
 
 		g.append('g')
 			.call(yAxis)
+			.call(g => g.select('.domain').remove())
 			.selectAll('text')
-			.style('fill', '#a0a0a0');
+			.style('fill', 'var(--gray-500)')
+			.style('font-size', '14px')
+			.style('font-family', 'var(--font-sans)');
 
-		g.selectAll('.domain, .tick line').style('stroke', '#1f1f1f');
+		// Subtle baseline
+		g.append('line')
+			.attr('x1', 0)
+			.attr('x2', innerWidth)
+			.attr('y1', innerHeight)
+			.attr('y2', innerHeight)
+			.attr('stroke', 'var(--gray-200)')
+			.attr('stroke-width', 1);
 
-		// Legend
+		// Minimal legend
 		const legend = g
 			.append('g')
-			.attr('transform', `translate(${innerWidth + 10}, 0)`);
+			.attr('transform', `translate(${innerWidth + 20}, 0)`);
 
-		genres.forEach((genre, i) => {
+		genres.filter(g => {
+			const total = chartData.reduce((sum, d) => sum + (d[g] || 0), 0);
+			return total > 0;
+		}).forEach((genre, i) => {
 			const legendRow = legend
 				.append('g')
-				.attr('transform', `translate(0, ${i * 20})`);
+				.attr('transform', `translate(0, ${i * 24})`);
 
 			legendRow
-				.append('rect')
-				.attr('width', 12)
-				.attr('height', 12)
+				.append('circle')
+				.attr('cx', 6)
+				.attr('cy', 6)
+				.attr('r', 5)
 				.attr('fill', genreColors[genre]);
 
 			legendRow
@@ -156,26 +185,32 @@
 				.attr('y', 10)
 				.text(genre)
 				.style('font-size', '12px')
-				.style('fill', '#a0a0a0');
+				.style('fill', 'var(--gray-600)')
+				.style('font-family', 'var(--font-sans)');
 		});
 	}
 </script>
 
-<div class="chart-container">
-	<svg bind:this={svg} {width} {height}></svg>
+<div bind:this={containerEl} class="chart-container" class:minimal>
+	<svg bind:this={svg}></svg>
 </div>
 
 <style>
 	.chart-container {
 		width: 100%;
 		height: 100%;
+		min-height: 400px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 	}
 
+	.chart-container.minimal {
+		background: transparent;
+	}
+
 	svg {
-		max-width: 100%;
-		height: auto;
+		width: 100%;
+		height: 100%;
 	}
 </style>
