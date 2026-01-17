@@ -30,9 +30,9 @@
 		right: 0;
 		z-index: 1000;
 		padding: var(--space-md) var(--space-lg);
-		background: rgba(10, 10, 10, 0.8);
+		background: rgba(255, 255, 255, 0.95);
 		backdrop-filter: blur(10px);
-		border-bottom: 1px solid var(--bg-tertiary);
+		border-bottom: 1px solid var(--gray-200);
 	}
 
 	nav ul {
@@ -55,7 +55,7 @@
 
 	nav a:hover,
 	nav a.active {
-		color: var(--ig-pink);
+		color: var(--accent);
 	}
 
 	main {
