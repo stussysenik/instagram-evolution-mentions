@@ -145,3 +145,8 @@ Built with inspiration from [The Pudding](https://pudding.cool/)'s visual essays
 ---
 
 **Built with ❤️ using SvelteKit, D3.js, and Bun**
+
+## Documentation & Proof
+- Project narrative: [docs/PROJECT_NARRATIVE.md](docs/PROJECT_NARRATIVE.md)
+- CI guard: [.github/workflows/documentation-proof.yml](.github/workflows/documentation-proof.yml)
+- This project documentation emphasizes user journey, design methodology, progress, tech stack, key concepts, and implementation evidence.

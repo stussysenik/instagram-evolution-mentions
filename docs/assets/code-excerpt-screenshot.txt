@@ -1,0 +1,85 @@
+Repository: instagram-evolution-mentions
+Generated: 2026-03-03
+
+Source: src/app.css
+
+/* Typography and base styles - Minimal cinematic design */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+:root {
+	/* Minimal palette */
+	--white: #FFFFFF;
+	--black: #1A1A1A;
+	--gray-100: #F8F9FA;
+	--gray-200: #E9ECEF;
+	--gray-300: #DEE2E6;
+	--gray-400: #ADB5BD;
+	--gray-500: #868E96;
+	--gray-600: #495057;
+	--gray-700: #343A40;
+	--accent: #FF006E;
+	/* Legacy support - mapped to new palette */
+	--hot-pink: var(--accent);
+	--electric-blue: #3A86FF;
+	--bright-orange: #FB5607;
+	--vivid-purple: #8338EC;
+	--sunny-yellow: #FFBE0B;
+	/* Neutral palette - Light mode */
+	--bg-primary: var(--white);
+	--bg-secondary: var(--gray-100);
+	--bg-tertiary: var(--gray-200);
+	--text-primary: var(--black);
+	--text-secondary: var(--gray-600);
+	--text-muted: var(--gray-500);
+	/* Chart colors - Muted for minimal aesthetic */
+	--color-hiphop: var(--accent);
+	--color-pop: #8338EC;
+	--color-rnb: #FB5607;
+	--color-rock: #3A86FF;
+	--color-country: #FFBE0B;
+	--color-electronic: #8338EC;
+	--color-other: var(--gray-400);
+	/* Sentiment colors */
+	--sentiment-positive: #06D6A0;
+	--sentiment-negative: #EF476F;
+	--sentiment-neutral: var(--gray-500);
+	/* Spacing */
+	--space-xs: 0.25rem;
+	--space-sm: 0.5rem;
+	--space-md: 1rem;
+	--space-lg: 2rem;
+	--space-xl: 4rem;
+	--space-2xl: 8rem;
+	/* Typography - Viewport-scaled */
+	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-display: 'Playfair Display', Georgia, serif;
+	--title-size: clamp(3rem, 8vw, 6rem);
+	--subtitle-size: clamp(1.5rem, 3vw, 2rem);
+	--body-size: 1.125rem;
+	--small-size: 0.875rem;
+	/* Layout */
+	--max-width-prose: 680px;
+	--max-width-wide: 1200px;
+}
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	font-family: var(--font-sans);
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	line-height: 1.6;
+	font-size: 18px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+/* Prose styling */
+.prose {
+	max-width: var(--max-width-prose);
+	margin: 0 auto;
+	padding: 0 var(--space-md);
+}
